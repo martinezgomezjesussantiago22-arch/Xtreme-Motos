@@ -1,0 +1,209 @@
+/* =========================================================
+   ESTILOS ESPECÍFICOS PARA LA PÁGINA DE RECOMENDACIONES
+   Y LECTURA DE ARTÍCULOS (DARK MODE)
+   ========================================================= */
+
+body {
+    padding-top: 80px; /* Espacio para el Navbar fijo */
+}
+
+/* --- CONTENEDOR PRINCIPAL DE LECTURA --- */
+.reading-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 20px;
+}
+
+/* --- TÍTULOS Y TEXTO DEL ARTÍCULO --- */
+.article-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+#particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1; /* Esto lo envía al fondo */
+            background-color: #050505;
+        }
+        
+.article-content {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #d1d5db; /* Gris claro suave */
+    margin-bottom: 3rem;
+}
+
+/* --- BOTÓN VOLVER --- */
+.back-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--neon-purple);
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.back-link-btn:hover { 
+    color: white; 
+    transform: translateX(-5px); 
+}
+.icon-sm {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* --- TARJETAS DE PRODUCTO VINCULADOS --- */
+.product-card-dark {
+    background: #0f0f0f;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 20px;
+    transition: 0.3s;
+}
+.product-card-dark:hover {
+    border-color: var(--neon-purple);
+    transform: translateY(-2px);
+}
+.product-card-dark img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(0.9);
+}
+.prod-info h2 {
+    font-family: 'Oswald', sans-serif;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+.prod-price {
+    color: var(--neon-purple);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* --- CAJA DE "RAZÓN DEL EXPERTO" --- */
+.expert-box {
+    background: rgba(117, 17, 217, 0.1); /* Fondo morado sutil */
+    border-left: 3px solid var(--neon-purple);
+    padding: 10px 15px;
+    margin-top: 15px;
+    border-radius: 0 8px 8px 0;
+}
+.expert-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-purple);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+.expert-text {
+    color: #ccc;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* --- SECCIÓN DE COMENTARIOS --- */
+.comments-section {
+    margin-top: 2rem;
+}
+.comments-header {
+    font-family: 'Oswald', sans-serif;
+    color: white;
+    font-size: 2rem;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+}
+.comment-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.comment-author {
+    color: var(--neon-purple);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+}
+.comment-date { 
+    color: #666; 
+    font-size: 0.8rem; 
+    font-family: 'Montserrat', sans-serif; 
+}
+.comment-content { 
+    color: #ccc; 
+    margin-top: 10px; 
+}
+
+/* --- FORMULARIO Y ALERTAS --- */
+textarea.dark-input {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    resize: vertical;
+    margin-bottom: 10px;
+}
+textarea.dark-input:focus { 
+    outline: none; 
+    border-color: var(--neon-purple); 
+}
+
+.alert-success { 
+    color: #4ade80; 
+    background: rgba(74, 222, 128, 0.1); 
+    padding: 15px; 
+    border-radius: 8px; 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+.alert-error { 
+    color: #f87171; 
+    background: rgba(248, 113, 113, 0.1); 
+    padding: 15px; 
+    border-radius: 8px; 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 600px) {
+    .product-card-dark { 
+        flex-direction: column; 
+    }
+    .product-card-dark img { 
+        width: 100%; 
+        height: 200px; 
+    }
+    .article-title { 
+        font-size: 2rem; 
+    }
+}

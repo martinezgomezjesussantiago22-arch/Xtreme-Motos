@@ -1,0 +1,494 @@
+/* --- VARIABLES GLOBALES --- */
+:root {
+    --neon-purple: #7511D9;
+    --dark-bg: #050505;
+    --card-bg: #0f0f0f;
+    --text-white: #ffffff;
+    --text-gray: #9ca3af;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-bg);
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-white);
+}
+
+.container {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(117, 17, 217, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    width: 900px;
+    max-width: 90%;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.form-container {
+    flex: 1;
+    padding: 50px 40px;
+    min-width: 300px;
+}
+
+.image-container {
+    flex: 1;
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    min-width: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-container a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.image-container img {
+    width: 90%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(117, 17, 217, 0.5));
+    transition: transform 0.5s ease;
+}
+
+.container:hover .image-container img {
+    transform: scale(1.05);
+}
+
+h1 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--text-white);
+    margin-bottom: 30px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Estilos generales de etiquetas */
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Inputs normales (excluyendo checkbox) */
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(117, 17, 217, 0.3);
+    background-color: #000;
+}
+
+/* --- ESTILOS DEL LINK 'OLVIDÉ CONTRASEÑA' (NUEVO) --- */
+.forgot-link {
+    display: block;
+    text-align: right;
+    /* Alineado a la derecha */
+    font-size: 0.85rem;
+    margin-top: 8px;
+    color: #666;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: var(--neon-purple);
+    text-decoration: underline;
+}
+
+/* --- CHECKBOX PERSONALIZADO --- */
+.checkbox-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.custom-checkbox-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-bottom: 0;
+    text-transform: none;
+}
+
+.custom-checkbox-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: relative;
+    height: 20px;
+    width: 20px;
+    min-width: 20px;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.custom-checkbox-label:hover input~.checkmark {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 5px rgba(117, 17, 217, 0.3);
+}
+
+.custom-checkbox-label input:checked~.checkmark {
+    background-color: var(--neon-purple);
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(117, 17, 217, 0.5);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.custom-checkbox-label input:checked~.checkmark:after {
+    display: block;
+}
+
+/* Estilos del enlace de términos */
+.label-text a {
+    color: var(--neon-purple);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+    border-bottom: 1px solid transparent;
+}
+
+.label-text a:hover {
+    color: #d946ef;
+    border-bottom-color: #d946ef;
+}
+
+/* --- COMPONENTES DE CONTRASEÑA --- */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+    /* Espacio para el ojo */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: white;
+    background-color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(117, 17, 217, 0.6);
+}
+
+.icon-eye {
+    width: 20px;
+    height: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- BOTONES --- */
+button[type="submit"],
+.btn-login {
+    width: 100%;
+    background-color: var(--neon-purple);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(117, 17, 217, 0.4);
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover,
+.btn-login:hover {
+    background-color: #d946ef;
+    box-shadow: 0 0 20px rgba(117, 17, 217, 0.7);
+    transform: translateY(-2px);
+}
+
+/* --- MENSAJES DE ERROR Y ÉXITO --- */
+.error,
+.success {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.error {
+    color: #ff4d4d;
+    background-color: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+.success {
+    color: #48bb78;
+    background-color: rgba(72, 187, 120, 0.1);
+    border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+/* --- ENLACE AL REGISTRO/LOGIN --- */
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.register-link a {
+    color: var(--neon-purple);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.register-link a:hover {
+    color: #d946ef;
+    text-decoration: underline;
+}
+
+.Recuperar {
+    color: #a5a5a5;
+}
+
+/* Ajustes específicos para que combine con tu EstiloLogin.css */
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.alert.success {
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid #8a2be2;
+    color: #d1a3ff;
+}
+
+.method-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.method-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #888;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: 0.3s;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.alert.success { 
+    background: rgba(138, 43, 226, 0.2); 
+    border: 1px solid #8a2be2; 
+    color: #d1a3ff; 
+}
+        
+.method-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+.method-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #888;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: 0.3s;
+}
+        
+.method-btn.active {
+    border-color: #8a2be2;
+    color: #fff;
+    background: rgba(138, 43, 226, 0.1);
+}
+
+.method-btn.active {
+    border-color: #8a2be2;
+    color: #fff;
+    background: rgba(138, 43, 226, 0.1);
+}
+
+/*RESTABLECER*/
+.alert { 
+    padding: 12px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    text-align: center; 
+    font-size: 0.9rem;
+}
+        
+.alert.success { 
+    background: rgba(74, 222, 128, 0.2); 
+    border: 1px solid #4ade80; 
+    color: #4ade80; 
+}
+        
+.alert.error { 
+    background: rgba(255, 77, 77, 0.1); 
+    border: 1px solid #ff4d4d; 
+    color: #ff4d4d; 
+}
+        
+.form-group { 
+    text-align: left; 
+    margin-bottom: 15px; 
+    width: 100%; 
+}
+        
+label { 
+    color: #888; 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    display: block; 
+    margin-bottom: 5px; 
+}
+        
+input[type="password"] {
+    width: 100%;  
+    padding: 12px;       
+    background: #1a1a1a;      
+    border: 1px solid #333;      
+    color: white;    
+    border-radius: 8px;       
+    outline: none;   
+}
+        
+input[type="password"]:focus { 
+    border-color: #7511D9; 
+}
+        
+.btn-primary {      
+    width: 100%;      
+    padding: 12px;            
+    background: #7511D9;          
+    color: white;          
+    border: none;       
+    border-radius: 50px;      
+    font-weight: bold;     
+    cursor: pointer;     
+    text-transform: uppercase;     
+    margin-top: 10px;  
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column-reverse;
+        width: 95%;
+    }
+
+    .image-container {
+        min-height: 200px;
+    }
+
+    .image-container img {
+        width: 50%;
+    }
+}

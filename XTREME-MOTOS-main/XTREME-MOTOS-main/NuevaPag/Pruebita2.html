@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XTREME MOTOS | Performance Unleashed</title>
+    <link rel="stylesheet" href="Estilos/Estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar flex items-center justify-between" id="navbar">
+        <div class="brand-container">
+            <div class="logo-container">
+                <div class="logo-glow"></div> 
+                <img src="Imagenes/20006543503-removebg.png" alt="Logo Xtreme Motos" class="logo-img">
+            </div>
+            <div>
+                <h1 class="brand-title">XTREME MOTOS</h1>
+                <p class="brand-subtitle">PERFORMANCE UNLEASHED</p>
+            </div>
+        </div>
+
+        <div class="hidden md-flex gap-8">
+            <a href="#" class="nav-link">Inicio</a>
+            <a href="#catalogo" class="nav-link">Motos</a>
+            <a href="#" class="nav-link">Accesorios</a>
+            <a href="#guias" class="nav-link">Guías</a>
+            <a href="#guias" class="nav-link">Consejos</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="InicioSesion.php" class="nav-icon-btn user-btn icon-btn">
+                <img src="Imagenes/icons8-usuario-48.png" alt="Login" class="icon-img-nav">
+            </a>
+
+            <button class="md-hidden nav-icon-btn">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <header class="carousel-container" id="heroCarousel">
+        <div class="slide active">
+            <img src="Imagenes/20251121_2137_image.png" alt="Moto deportiva negra en carretera" class="slide-bg-img">
+            <div class="container slide-content">
+                <div class="slide-header">
+                    <div class="slide-line"></div>
+                    <span class="slide-subtitle">Xtreme Motos Presenta</span>
+                </div>
+                <h2>DISEÑO RADICAL<br><span class="text-purple">ESTILO SIN LÍMITES</span></h2>
+                <p class="slide-desc">Combina potencia y elegancia en cada kilómetro. La nueva serie Z redefine lo que significa dominar el asfalto.</p>
+                <div class="flex gap-4">
+                    <button class="btn btn-neon">Ver Modelos 
+                        <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <button class="btn btn-outline">Conoce Más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="Imagenes/157591-concepto_de_motocicletas-bayerische_motoren_werke_ag-motocicleta-el_deporte_de_la_bicicleta-bmw_s_1000_rr-3840x2160.jpg" alt="Moto deportiva negra en carretera" class="slide-bg-img">
+            <div class="container slide-content">
+                <div class="slide-header">
+                    <div class="slide-line"></div>
+                    <span class="slide-subtitle">Ingeniería de Precisión</span>
+                </div>
+                <h2>VELOCIDAD PURA<br><span class="text-purple">CONTROL TOTAL</span></h2>
+                <p class="slide-desc">Tecnología de carreras adaptada para la calle. Siente la adrenalina con nuestro motor V4.</p>
+                <div class="flex gap-4">
+                    <button class="btn btn-neon">Reservar Ahora <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="Imagenes/photo-1558980664-2506fca6bfc2.jpg" alt="Moto deportiva negra en carretera" class="slide-bg-img">
+            <div class="container slide-content">
+                <div class="slide-header">
+                    <div class="slide-line"></div>
+                    <span class="slide-subtitle">Aventura sin fin</span>
+                </div>
+                <h2>EXPLORA LO<br><span class="text-purple">DESCONOCIDO</span></h2>
+                <p class="slide-desc">Nuestra gama Adventure está lista para cualquier terreno. Montaña, desierto o ciudad.</p>
+                <div class="flex gap-4">
+                    <button class="btn btn-neon">Catálogo Adventure <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-btn prev-btn" onclick="prevSlide()">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="carousel-btn next-btn" onclick="nextSlide()">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div class="indicators">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+    </header>
+
+    <section id="catalogo" class="section">
+        <div class="container">
+            <div class="text-center section-header">
+                <span class="text-gray uppercase tracking-wide font-bold">Lo mejor del momento</span>
+                <h2 class="section-title">MODELOS DESTACADOS</h2>
+                <p class="text-gray mt-4">Un vistazo a las tres motos más destacadas del panorama actual.</p>
+            </div>
+
+            <div class="grid grid-cols-3">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="Imagenes/moto-lujo-invierno-portada.-bmw-2020-BMW-k4OF - 1248x698abc.png" alt="Moto">
+                        <div class="card-badge bg-neon">
+                            <svg class="icon text-white" viewBox="0 0 24 24"><path d="M20 16.2A4.5 4.5 0 0 0 3.2 14.2"></path><path d="M8 21l4-4"></path><path d="M16 21l-4-4"></path></svg>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Moto para todo clima</h3>
+                        <p class="text-gray card-desc">Diseñada para enfrentar cualquier condición. Sistema de estabilidad avanzado.</p>
+                        <ul class="feature-list">
+                            <li><span class="bullet"></span> Suspensión ajustable</li>
+                            <li><span class="bullet"></span> Frenos ABS</li>
+                            <li><span class="bullet"></span> Modo todo terreno</li>
+                        </ul>
+                        <div class="flex justify-between items-center mt-auto">
+                            <div>
+                                <p class="uppercase text-gray text-xs">Desde</p>
+                                <p class="card-price">$14,999</p>
+                            </div>
+                            <button class="btn btn-neon btn-sm">Ver más <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="Imagenes/Foto-9-Kawasaki-Ninja-H2-R-2.png" alt="Sport">
+                        <div class="card-badge bg-neon">
+                            <svg class="icon text-white" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Rendimiento extremo</h3>
+                        <p class="text-gray card-desc">Velocidad y potencia sin límites. Motor de última generación.</p>
+                        <ul class="feature-list">
+                            <li><span class="bullet"></span> 0-100 km/h en 3.2s</li>
+                            <li><span class="bullet"></span> 200 HP</li>
+                            <li><span class="bullet"></span> Control de tracción</li>
+                        </ul>
+                        <div class="flex justify-between items-center mt-auto">
+                            <div>
+                                <p class="uppercase text-gray text-xs">Desde</p>
+                                <p class="card-price">$24,999</p>
+                            </div>
+                            <button class="btn btn-neon btn-sm">Ver más <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="Imagenes/174631-motocicleta-ktm-ktm_duque_200_2020-ktm_rc_390-el_deporte_de_la_bicicleta-3840x2160.jpg" alt="Safety">
+                        <div class="card-badge bg-neon">
+                             <svg class="icon text-white" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Seguridad avanzada</h3>
+                        <p class="text-gray card-desc">Tecnología de protección integral. Tu seguridad es nuestra prioridad.</p>
+                        <ul class="feature-list">
+                            <li><span class="bullet"></span> Sistema anti-colisión</li>
+                            <li><span class="bullet"></span> Airbag integrado</li>
+                            <li><span class="bullet"></span> Luces LED adaptativas</li>
+                        </ul>
+                        <div class="flex justify-between items-center mt-auto">
+                            <div>
+                                <p class="uppercase text-gray text-xs">Desde</p>
+                                <p class="card-price">$18,999</p>
+                            </div>
+                            <button class="btn btn-neon btn-sm">Ver más <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guias" class="section border-top">
+        <div class="container">
+            <div class="text-center section-header">
+                <span class="text-gray uppercase tracking-wide font-bold">Conocimiento</span>
+                <h2 class="section-title">GUÍAS Y CONSEJOS</h2>
+                <p class="text-gray mt-4">Todo lo que necesitas saber para ser un mejor motociclista.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <div class="guide-card">
+                    <div class="icon-box bg-neon">
+                         <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3 class="text-purple card-title">Seguridad vial</h3>
+                    <p class="text-gray card-desc">Aprende las mejores prácticas para conducir de forma segura.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+
+                <div class="guide-card">
+                    <div class="icon-box" style="background: #db2777;">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <h3 class="card-title">Rutas épicas</h3>
+                    <p class="text-gray text-sm mb-4">Descubre los mejores caminos y destinos para tu moto.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+
+                <div class="guide-card">
+                    <div class="icon-box" style="background: #2563eb;">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v10h4a2 2 0 0 0 2-2v-2h6v2a2 2 0 0 0 2 2h4V11a9 9 0 0 0-9-9z"></path></svg>
+                    </div>
+                    <h3 class="card-title">Equipamiento</h3>
+                    <p class="text-gray text-sm mb-4">Guía completa de cascos, chaquetas y accesorios.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+
+                <div class="guide-card">
+                    <div class="icon-box" style="background: #3b82f6;">
+                         <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </div>
+                    <h3 class="card-title">Mantenimiento</h3>
+                    <p class="text-gray text-sm mb-4">Consejos para mantener tu moto en perfecto estado.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+
+                <div class="guide-card">
+                    <div class="icon-box bg-neon">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    </div>
+                    <h3 class="card-title">Guías técnicas</h3>
+                    <p class="text-gray text-sm mb-4">Información detallada sobre mecánica y modificaciones.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+
+                <div class="guide-card">
+                    <div class="icon-box" style="background: #4f46e5;">
+                         <svg class="icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    </div>
+                    <h3 class="card-title">Mejora tu técnica</h3>
+                    <p class="text-gray text-sm mb-4">Trucos y técnicas avanzadas de conducción.</p>
+                    <a href="#" class="link-action">Explorar <svg class="icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section" id="asesor">
+        <div class="container" style="position: relative; z-index: 2; text-align: center;">
+            <span class="text-gray uppercase tracking-wide font-bold">¿No sabes qué comprar?</span>
+            <h2 class="section-title mb-4">ASESOR DE EQUIPAMIENTO</h2>
+            <p class="text-gray mx-auto mb-8" style="max-width: 600px;">Selecciona tu moto y tu estilo, y nuestra IA te llevará al catálogo perfecto para ti.</p>
+            
+            <form class="advisor-form">
+                <div class="flex flex-col md-flex-row gap-4 justify-center items-center">
+                    
+                    <select id="moto-type" class="advisor-select">
+                        <option value="">Selecciona tu tipo de moto</option>
+                        <option value="sport">Deportiva / Pista</option>
+                        <option value="cruiser">Cruiser / Custom</option>
+                        <option value="offroad">Todo Terreno / Enduro</option>
+                        <option value="scooter">Scooter / Urbana</option>
+                    </select>
+
+                    <select id="riding-style" class="advisor-select">
+                        <option value="">Selecciona tu estilo</option>
+                        <option value="city">Ciudad (Diario)</option>
+                        <option value="highway">Carretera (Viajes)</option>
+                        <option value="track">Circuito / Competencia</option>
+                        <option value="adventure">Aventura / Off-road</option>
+                    </select>
+
+                    <button type="button" class="btn btn-neon" onclick="getRecommendation()">
+                        Ver Recomendaciones
+                    </button>
+                </div>
+            </form>
+            </div>
+    </section>
+
+    <footer id="contacto" class="section-footer">
+        <div class="container">
+            <div class="grid grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="logo-container logo-sm">
+                            <div class="logo-glow"></div> 
+                                <img src="Imagenes/20006543503-removebg.png" alt="Logo Xtreme Motos" class="logo-img">
+                        </div>
+                            <div>
+                                <h3 style="font-size: 1rem;">XTREME MOTOS</h3>
+                                <p style="font-size: 0.6rem; color: var(--neon-purple);">PERFORMANCE UNLEASHED</p>
+                            </div>
+                    </div>
+                    <p class="mb-6" style="line-height: 1.6;">Tu destino para motocicletas de alto rendimiento, accesorios premium y el mejor asesoramiento del mercado.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="social-btn">
+                            <img src="Imagenes/icons8-facebook-50.png" alt="Facebook" class="social-img">
+                        </a>
+                        <a href="#" class="social-btn">
+                            <img src="Imagenes/icons8-instagram-50.png" alt="Instagram" class="social-img">
+                        </a>
+                        <a href="#" class="social-btn">
+                            <img src="Imagenes/icons8-x-50.png" alt="Twitter" class="social-img">
+                        </a>
+                        <a href="#" class="social-btn">
+                            <img src="Imagenes/icons8-youtube-50.png" alt="YouTube" class="social-img">
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="mb-6">ENLACES RÁPIDOS</h4>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Inicio</a></li>
+                        <li><a href="#" class="footer-link">Motos</a></li>
+                        <li><a href="#" class="footer-link">Accesorios</a></li>
+                        <li><a href="#" class="footer-link">Guías</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-6">SOPORTE</h4>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Consejos</a></li>
+                        <li><a href="#" class="footer-link">Contacto</a></li>
+                        <li><a href="#" class="footer-link">Garantía</a></li>
+                        <li><a href="#" class="footer-link">Financiamiento</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-6">CONTACTO</h4>
+                    <ul class="footer-list">
+                        <li class="flex items-center gap-2"><svg class="icon-sm text-purple" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> info@xtrememotos.com</li>
+                        <li class="flex items-center gap-2"><svg class="icon-sm text-purple" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> +57 (320) 453-1350</li>
+                        <li class="flex items-center gap-2"><svg class="icon-sm text-purple" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Av. Principal 123</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2025 XTREME MOTOS. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="Scrips/JS.js"></script>
+</body>
+</html>
